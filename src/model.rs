@@ -125,17 +125,17 @@ impl Page {
         }
     }
 
-    /// Single glyph used by sidebar layouts (no external icon font needed).
+    /// Single ASCII glyph used by sidebar layouts (default egui fonts cover ASCII).
     pub fn glyph(self) -> &'static str {
         match self {
-            Page::Processes => "▤",
-            Page::Performance => "◔",
-            Page::AppHistory => "◷",
-            Page::Startup => "⚑",
-            Page::Users => "●",
-            Page::Details => "☰",
-            Page::Services => "⚙",
-            Page::Settings => "✦",
+            Page::Processes => "P",
+            Page::Performance => "%",
+            Page::AppHistory => "H",
+            Page::Startup => "S",
+            Page::Users => "U",
+            Page::Details => "D",
+            Page::Services => "G",
+            Page::Settings => "*",
         }
     }
 

@@ -43,7 +43,7 @@ impl RustyApp {
         let search_width = if compact { 180.0 } else { 280.0 };
         ui.horizontal(|ui| {
             search_box(ui, t, &mut self.history_search, search_width, "Search apps or publishers");
-            if !self.history_search.is_empty() && ui.small_button("✕").clicked() {
+            if !self.history_search.is_empty() && ui.small_button("x").clicked() {
                 self.history_search.clear();
             }
             if ui.button("Clear history").on_hover_text("Reset CPU time, disk and peak memory counters").clicked() {
@@ -116,6 +116,7 @@ impl RustyApp {
             .column(Column::initial(92.0).at_least(74.0).clip(true))
             .column(Column::initial(88.0).at_least(70.0).clip(true))
             .column(Column::initial(86.0).at_least(70.0).clip(true))
+            .column(Column::exact(14.0))
             .min_scrolled_height(0.0)
             .auto_shrink([false, false]);
 
@@ -149,6 +150,7 @@ impl RustyApp {
                         self.set_history_sort(HistorySort::Running);
                     }
                 });
+                header.col(|_| {});
             })
             .body(|mut body| {
                 body.rows(row_height, list.len(), |mut row| {
@@ -211,6 +213,7 @@ impl RustyApp {
                             pill(ui, t, "Closed", t.text_muted);
                         }
                     });
+                    row.col(|_| {});
 
                     let resp = row.response();
                     resp.context_menu(|ui| {
@@ -281,7 +284,7 @@ impl RustyApp {
         let search_width = if compact { 180.0 } else { 280.0 };
         ui.horizontal(|ui| {
             search_box(ui, t, &mut self.startup_search, search_width, "Search startup apps");
-            if !self.startup_search.is_empty() && ui.small_button("✕").clicked() {
+            if !self.startup_search.is_empty() && ui.small_button("x").clicked() {
                 self.startup_search.clear();
             }
             if ui.button("Refresh").clicked() {
@@ -343,7 +346,10 @@ impl RustyApp {
         if wide {
             table = table.column(Column::initial(180.0).at_least(100.0).clip(true));
         }
-        table = table.min_scrolled_height(0.0).auto_shrink([false, false]);
+        table = table
+            .column(Column::exact(14.0))
+            .min_scrolled_height(0.0)
+            .auto_shrink([false, false]);
 
         table
             .header(t.header_height, |mut header| {
@@ -356,6 +362,7 @@ impl RustyApp {
                 if wide {
                     header.col(|ui| column_header(ui, t, "Location", false));
                 }
+                header.col(|_| {});
             })
             .body(|body| {
                 body.rows(row_height, list.len(), |mut row| {
@@ -424,6 +431,7 @@ impl RustyApp {
                             );
                         });
                     }
+                    row.col(|_| {});
 
                     let resp = row.response();
                     if resp.double_clicked() {
@@ -530,6 +538,7 @@ impl RustyApp {
             .column(Column::initial(74.0).at_least(58.0).clip(true))
             .column(Column::initial(58.0).at_least(46.0).clip(true))
             .column(Column::initial(120.0).at_least(80.0).clip(true))
+            .column(Column::exact(14.0))
             .min_scrolled_height(0.0)
             .auto_shrink([false, false]);
         table
@@ -546,6 +555,7 @@ impl RustyApp {
                 ] {
                     header.col(|ui| column_header(ui, t, label, right));
                 }
+                header.col(|_| {});
             })
             .body(|mut body| {
                 body.rows(row_height, snap.users.len(), |mut row| {
@@ -591,6 +601,7 @@ impl RustyApp {
                                 .selectable(false),
                         );
                     });
+                    row.col(|_| {});
 
                     let resp = row.response();
                     resp.context_menu(|ui| {
@@ -659,7 +670,7 @@ impl RustyApp {
         let search_width = if compact { 170.0 } else { 280.0 };
         ui.horizontal(|ui| {
             search_box(ui, t, &mut self.service_search, search_width, "Search name, PID, description, account");
-            if !self.service_search.is_empty() && ui.small_button("✕").clicked() {
+            if !self.service_search.is_empty() && ui.small_button("x").clicked() {
                 self.service_search.clear();
             }
             for (filter, label) in [
@@ -730,7 +741,10 @@ impl RustyApp {
                 .column(Column::initial(120.0).at_least(80.0).clip(true))
                 .column(Column::initial(200.0).at_least(110.0).clip(true));
         }
-        table = table.min_scrolled_height(0.0).auto_shrink([false, false]);
+        table = table
+            .column(Column::exact(14.0))
+            .min_scrolled_height(0.0)
+            .auto_shrink([false, false]);
 
         table
             .header(t.header_height, |mut header| {
@@ -742,6 +756,7 @@ impl RustyApp {
                     header.col(|ui| column_header(ui, t, "Log On As", false));
                     header.col(|ui| column_header(ui, t, "Description", false));
                 }
+                header.col(|_| {});
             })
             .body(|mut body| {
                 body.rows(row_height, list.len(), |mut row| {
@@ -816,6 +831,7 @@ impl RustyApp {
                             );
                         });
                     }
+                    row.col(|_| {});
 
                     let resp = row.response();
                     if resp.double_clicked() {

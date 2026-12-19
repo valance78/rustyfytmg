@@ -57,7 +57,7 @@ impl RustyApp {
         let selected = self.selected_pid.and_then(|pid| snap.process_by_pid(pid));
         ui.horizontal(|ui| {
             search_box(ui, t, &mut self.details_search, search_width, "Search name, PID, user, path, description");
-            if !self.details_search.is_empty() && ui.small_button("✕").on_hover_text("Clear search").clicked() {
+            if !self.details_search.is_empty() && ui.small_button("x").on_hover_text("Clear search").clicked() {
                 self.details_search.clear();
             }
             if let Some(p) = selected {
@@ -125,7 +125,10 @@ impl RustyApp {
                 .column(Column::initial(84.0).at_least(66.0).clip(true))
                 .column(Column::initial(50.0).at_least(42.0).clip(true));
         }
-        table = table.min_scrolled_height(0.0).auto_shrink([false, false]);
+        table = table
+            .column(Column::exact(14.0))
+            .min_scrolled_height(0.0)
+            .auto_shrink([false, false]);
 
         table
             .header(t.header_height, |mut header| {
@@ -163,6 +166,7 @@ impl RustyApp {
                         });
                     }
                 }
+                header.col(|_| {});
             })
             .body(|mut body| {
                 body.rows(line_height, list.len(), |mut row| {
@@ -250,6 +254,7 @@ impl RustyApp {
                             right_cell(ui, RichText::new(p.session_id.to_string()).size(t.font_small).color(t.text_muted));
                         });
                     }
+                    row.col(|_| {});
 
                     let resp = row.response();
                     if resp.clicked() {
