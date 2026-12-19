@@ -35,6 +35,8 @@ VIAddVersionKey /LANG=1033 "Comments" "A fast native task manager for Windows wi
 
 !include "MUI2.nsh"
 
+Var StartMenuFolder
+
 !define MUI_ICON "..\assets\icon.ico"
 !define MUI_UNICON "..\assets\icon.ico"
 !define MUI_ABORTWARNING
@@ -65,7 +67,7 @@ VIAddVersionKey /LANG=1033 "Comments" "A fast native task manager for Windows wi
 !insertmacro MUI_PAGE_LICENSE "..\LICENSE"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
-!insertmacro MUI_PAGE_STARTMENU "Start Menu" $StartMenuFolder
+!insertmacro MUI_PAGE_STARTMENU "Application" $StartMenuFolder
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 
@@ -86,10 +88,9 @@ Section "RustyFytmg (required)" SecMain
     WriteUninstaller "$INSTDIR\uninstall.exe"
 
     ; Start Menu: main shortcut and uninstaller.
-    !insertmacro MUI_STARTMENU_WRITE_BEGIN "Start Menu"
+    !insertmacro MUI_STARTMENU_WRITE_BEGIN "Application"
         CreateDirectory "$SMPROGRAMS\$StartMenuFolder"
         CreateShortcut "$SMPROGRAMS\$StartMenuFolder\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\${APP_EXE}" 0 SW_SHOWNORMAL "" "Fast native task manager for Windows"
-        CreateDirectory "$SMPROGRAMS\$StartMenuFolder\UI Styles"
         CreateShortcut "$SMPROGRAMS\$StartMenuFolder\Uninstall ${APP_NAME}.lnk" "$INSTDIR\uninstall.exe" "" "$INSTDIR\uninstall.exe" 0
     !insertmacro MUI_STARTMENU_WRITE_END
 
@@ -118,7 +119,7 @@ SectionEnd
 
 Section "Start Menu shortcuts for all six UI styles" SecStyles
     SetShellVarContext current
-    !insertmacro MUI_STARTMENU_WRITE_BEGIN "Start Menu"
+    !insertmacro MUI_STARTMENU_WRITE_BEGIN "Application"
         CreateDirectory "$SMPROGRAMS\$StartMenuFolder\UI Styles"
         CreateShortcut "$SMPROGRAMS\$StartMenuFolder\UI Styles\${APP_NAME} (Classic).lnk" "$INSTDIR\${APP_EXE}" "--ui=classic" "$INSTDIR\${APP_EXE}" 0
         CreateShortcut "$SMPROGRAMS\$StartMenuFolder\UI Styles\${APP_NAME} (Fluent).lnk" "$INSTDIR\${APP_EXE}" "--ui=fluent" "$INSTDIR\${APP_EXE}" 0
