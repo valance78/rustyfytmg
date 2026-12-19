@@ -180,7 +180,6 @@ impl RustyApp {
         card(ui, t, |ui| {
             section_title(ui, t, "Behavior", "Window and table options. Changes are saved to your user profile automatically.");
             ui.add_space(8.0);
-            let avail = ui.available_width();
             ui.columns(2, |cols| {
                 toggle_row(
                     &mut cols[0],
@@ -217,7 +216,6 @@ impl RustyApp {
                     "Show extra columns such as PID, Threads, Handles, Priority, Disk and Session.",
                     &mut self.settings.show_more_details,
                 );
-                let _ = avail;
             });
         });
 

@@ -25,7 +25,7 @@ if ! rustup target list --installed 2>/dev/null | grep -qx "$TARGET"; then
     exit 1
 fi
 
-if ! command -v x86_64-w64-mingw32-gcc >/dev/null 2>&1 && [ "$(uname -s)" != "MINGW64_NT"* ] && [ "$(uname -s)" != "MSYS_NT"* ]; then
+if ! command -v x86_64-w64-mingw32-gcc >/dev/null 2>&1; then
     echo "MinGW-w64 gcc was not found. On Debian/Ubuntu run: sudo apt install gcc-mingw-w64-x86-64" >&2
     exit 1
 fi

@@ -383,35 +383,13 @@ impl RustyApp {
     }
 
     fn handle_shortcuts(&mut self, ctx: &Context) {
-        let (f5, esc, ctrl_n, page_idx, nav) = ctx.input(|i| {
-            let mut nav = None;
-            let keys = [
-                Key::Num1,
-                Key::Num2,
-                Key::Num3,
-                Key::Num4,
-                Key::Num5,
-                Key::Num6,
-                Key::Num7,
-                Key::Num8,
-            ];
-            if i.modifiers.ctrl {
-                for (idx, key) in keys.iter().enumerate() {
-                    if i.key_pressed(*key) {
-                        nav = Some(idx);
-                    }
-                }
-            }
-            let _ = &mut nav;
+        let (f5, esc, ctrl_n) = ctx.input(|i| {
             (
                 i.key_pressed(Key::F5),
                 i.key_pressed(Key::Escape),
                 i.modifiers.ctrl && i.key_pressed(Key::N),
-                nav,
-                (),
             )
         });
-        let _ = (page_idx, nav);
         if f5 {
             self.sampler.refresh();
         }
