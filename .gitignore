@@ -1,0 +1,17 @@
+# Rust build output
+/target/
+**/*.rs.bk
+*.pdb
+
+# Local logs and temporary files
+*.log
+/tmp/
+
+# Editor and OS junk
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local preview artifacts (not release deliverables)
+/preview/
