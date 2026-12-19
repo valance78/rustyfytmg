@@ -20,9 +20,10 @@ fn style_card(ui: &mut Ui, t: &Theme, variant: UiVariant, active: bool, width: f
         .stroke(Stroke::new(if active { 2.0 } else { 1.0 }, if active { t.accent } else { t.border }))
         .corner_radius(CornerRadius::same(t.radius.min(14)))
         .inner_margin(Margin::same(10));
-    let inner_width = (width - 22.0).max(120.0);
+    let inner_width = (width - 24.0).max(120.0);
     let resp = frame
         .show(ui, |ui| {
+            ui.vertical(|ui| {
             ui.set_width(inner_width);
             ui.horizontal(|ui| {
                 // Mini preview: background, card and accent swatches.
@@ -62,6 +63,7 @@ fn style_card(ui: &mut Ui, t: &Theme, variant: UiVariant, active: bool, width: f
                 )
                 .wrap(),
             );
+            });
         })
         .response;
     let click = ui.interact(resp.rect, ui.id().with(("style_card", variant.id())), Sense::click());
@@ -98,14 +100,24 @@ impl RustyApp {
             let cols = if avail >= 900.0 { 3 } else if avail >= 600.0 { 2 } else { 1 };
             let card_w = ((avail - gap * (cols as f32 - 1.0)) / cols as f32).max(180.0);
             let mut chosen: Option<UiVariant> = None;
-            ui.horizontal_wrapped(|ui| {
-                ui.spacing_mut().item_spacing = Vec2::new(gap, gap);
-                for v in UiVariant::ALL {
-                    if style_card(ui, t, v, self.settings.ui == v, card_w) {
-                        chosen = Some(v);
-                    }
+            let rows: Vec<Vec<UiVariant>> = UiVariant::ALL
+                .chunks(cols)
+                .map(|chunk| chunk.to_vec())
+                .collect();
+            for (row_idx, row) in rows.iter().enumerate() {
+                if row_idx > 0 {
+                    ui.add_space(gap);
                 }
-            });
+                ui.columns(cols, |columns| {
+                    for (col_idx, v) in row.iter().enumerate() {
+                        if let Some(col) = columns.get_mut(col_idx) {
+                            if style_card(col, t, *v, self.settings.ui == *v, card_w) {
+                                chosen = Some(*v);
+                            }
+                        }
+                    }
+                });
+            }
             if let Some(v) = chosen {
                 self.settings.ui = v;
             }

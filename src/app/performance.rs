@@ -402,6 +402,7 @@ impl RustyApp {
                         let value = snap.per_core.get(i).copied().unwrap_or(0.0);
                         let inner_w = (tile_w - 2.0 * t.card_margin as f32).max(60.0);
                         t.card_frame().show(ui, |ui| {
+                            ui.vertical(|ui| {
                             ui.set_width(inner_w);
                             ui.horizontal(|ui| {
                                 ui.label(RichText::new(format!("CPU {}", i)).size(t.font_small).color(t.text_muted));
@@ -422,6 +423,7 @@ impl RustyApp {
                                 t.cpu_color,
                                 cap,
                             );
+                            });
                         });
                     }
                 });

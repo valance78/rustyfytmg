@@ -104,6 +104,10 @@ pub enum Dialog {
         confirm_label: String,
         action: Action,
     },
+    Info {
+        title: String,
+        message: String,
+    },
     Properties { pid: u32 },
     Affinity { pid: u32, name: String, mask: u64 },
     About,
@@ -759,13 +763,10 @@ impl RustyApp {
                             ui.close_menu();
                         }
                         if ui.button("Keyboard shortcuts").clicked() {
-                            self.confirm(
-                                "Keyboard shortcuts",
-                                "F5 — refresh now\nCtrl+N — run new task\nCtrl+1 … Ctrl+8 — switch page\nEsc — close a dialog"
-                                    .to_string(),
-                                "Got it",
-                                Action::ClearAppHistory,
-                            );
+                            self.dialog = Dialog::Info {
+                                title: "Keyboard shortcuts".to_string(),
+                                message: "F5 — refresh now\nCtrl+N — run new task\nCtrl+1 … Ctrl+8 — switch page\nEsc — close a dialog".to_string(),
+                            };
                             ui.close_menu();
                         }
                     });
@@ -1170,6 +1171,22 @@ impl RustyApp {
                 if confirmed {
                     action = Some(act.clone());
                 }
+            }
+            Dialog::Info { title, message } => {
+                Window::new(title.as_str())
+                    .collapsible(false)
+                    .resizable(false)
+                    .anchor(Align2::CENTER_CENTER, [0.0, 0.0])
+                    .show(ctx, |ui| {
+                        ui.set_width(420.0);
+                        for line in message.lines() {
+                            ui.label(RichText::new(line).size(t.font_body).color(t.text));
+                        }
+                        ui.add_space(10.0);
+                        if filled_button(ui, t, "Got it", t.accent, t.accent_text).clicked() {
+                            close = true;
+                        }
+                    });
             }
             Dialog::Properties { pid } => {
                 Window::new("Process properties")

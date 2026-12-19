@@ -65,7 +65,6 @@ impl RustyApp {
         let (net_rx, net_tx) = snap.total_network();
         let gpu = snap.gpu_utilization();
         let gpu_ded: u64 = snap.gpus.iter().map(|g| g.dedicated_used).sum();
-        let gpu_shared: u64 = snap.gpus.iter().map(|g| g.shared_used).sum();
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = Vec2::new(gap, gap);
             stat_tile(
@@ -113,7 +112,7 @@ impl RustyApp {
                     tile_w,
                     "GPU",
                     &fmt_pct(gpu),
-                    &format!("Dedicated {} · Shared {}", fmt_bytes(gpu_ded), fmt_bytes(gpu_shared)),
+                    &format!("{} dedicated", fmt_bytes(gpu_ded)),
                     t.gpu_color,
                 );
             }
