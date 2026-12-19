@@ -382,6 +382,52 @@ pub fn search_box(ui: &mut Ui, t: &Theme, value: &mut String, width: f32, hint: 
     resp.changed()
 }
 
+/// Non-sortable table header.
+pub fn column_header(ui: &mut Ui, t: &Theme, label: &str, right_aligned: bool) {
+    let rich = RichText::new(label)
+        .size(t.font_small)
+        .strong()
+        .color(t.text_muted);
+    if right_aligned {
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            ui.label(rich);
+        });
+    } else {
+        ui.label(rich);
+    }
+}
+
+/// Clickable table header that shows the active sort column and direction.
+pub fn sort_header(
+    ui: &mut Ui,
+    t: &Theme,
+    label: &str,
+    active: bool,
+    ascending: bool,
+    right_aligned: bool,
+) -> bool {
+    let text = if active {
+        format!("{} {}", label, if ascending { "^" } else { "v" })
+    } else {
+        label.to_string()
+    };
+    let rich = RichText::new(text)
+        .size(t.font_small)
+        .strong()
+        .color(if active { t.accent } else { t.text_muted });
+    let clicked = |ui: &mut Ui| {
+        ui.add(egui::Button::new(rich).frame(false))
+            .on_hover_text("Click to sort")
+            .clicked()
+    };
+    if right_aligned {
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| clicked(ui))
+            .inner
+    } else {
+        clicked(ui)
+    }
+}
+
 pub fn cpu_usage_color(t: &Theme, pct: f32) -> Color32 {
     if pct >= 85.0 {
         t.danger

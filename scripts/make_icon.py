@@ -116,6 +116,10 @@ def make_ico() -> None:
     images[-1].save(out, format="ICO", sizes=[(s, s) for s in sizes], append_images=images[:-1])
     # Also keep a PNG for documentation and installer/favicon use.
     render_icon(256).save(os.path.join(ASSETS, "icon.png"))
+    # Raw RGBA pixels for the egui window icon.
+    raw = render_icon(64).tobytes()
+    with open(os.path.join(ASSETS, "icon_64.rgba"), "wb") as f:
+        f.write(raw)
     print("wrote", out)
 
 
